@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chat</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+            <div class="sidebar-search">
+                <input type="text" id="search-chats" placeholder="Search chats..." oninput="filterChats(this.value)">
+            </div>
+            <button class="new-chat-btn" onclick="newChat()" title="New chat">
+                <i class="fas fa-plus"></i>
+                <span>New chat</span>
+            </button>
+        </div>
+
+        <div class="sidebar-chats" id="chat-list"></div>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-user" onclick="openProfile()">
+                <div class="user-avatar" id="user-avatar-mini">U</div>
+                <span class="user-name" id="user-name-mini">User</span>
+                <i class="fas fa-pen user-edit-icon"></i>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-area">
+        <header class="topbar">
+            <button class="topbar-toggle" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </header>
+
+        <div class="messages-container">
+            <div class="messages" id="chat-box">
+                <div class="welcome" id="welcome">
+                    <h1 class="welcome-title">HOW NEW <span class="highlight-day">DAY</span>?</h1>
+                </div>
+            </div>
+        </div>
+
+        <div class="input-area">
+            <div class="input-wrap">
+                <div class="attachments-preview" id="attachments-preview"></div>
+                <div class="input-row">
+                    <button class="input-icon-btn" onclick="document.getElementById('image-input').click()" title="Прикрепить изображение">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                            <circle cx="8.5" cy="8.5" r="1.5"/>
+                            <polyline points="21 15 16 10 5 21"/>
+                        </svg>
+                    </button>
+                    <input type="file" id="image-input" accept="image/*" multiple hidden>
+                    <textarea id="user-input" placeholder="Message..." rows="1"></textarea>
+                    <button class="send-btn" id="send-btn" onclick="handleSend()">
+                        <i class="fas fa-arrow-up" id="send-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<div class="modal-overlay" id="profile-modal" style="display:none" onclick="if(event.target===this)closeProfile()">
+    <div class="modal">
+        <button class="modal-close" onclick="closeProfile()"><i class="fas fa-times"></i></button>
+        <div class="profile-modal">
+            <div class="profile-title">Редактировать профиль</div>
+
+            <div class="profile-avatar-wrap">
+                <div class="profile-avatar" id="profile-avatar-big">U</div>
+            </div>
+
+            <div class="profile-label">Отображаемое имя</div>
+            <input class="profile-input" type="text" id="profile-name-input" placeholder="Ваше имя">
+
+            <div class="profile-label">Имя пользователя</div>
+            <input class="profile-input" type="text" id="profile-username-input" disabled style="opacity:0.6">
+
+            <div class="profile-hint">Профиль поможет узнавать вас в чатах.</div>
+
+            <div class="profile-actions">
+                <button class="profile-btn" onclick="closeProfile()">Отменить</button>
+                <button class="profile-btn primary" onclick="saveProfile()">Сохранить</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/showdown/2.0.0/showdown.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.8/purify.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
